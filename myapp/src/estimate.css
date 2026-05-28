@@ -1,0 +1,471 @@
+/* ==========================================================================
+   GLOBAL STRUCTURE & BACKGROUND GRAPHICS
+   ========================================================================== */
+.estimate-page-body {
+  background-color: #FCFAF7; /* Warm signature canvas background */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #2D2736;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle glowing orb mesh gradients in background */
+.estimate-page-body::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: -100px;
+  left: -200px;
+  background: radial-gradient(circle, rgba(122, 34, 254, 0.06) 0%, rgba(255, 255, 255, 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.estimate-page-body::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  top: 200px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(250, 75, 23, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.estimate-page-body *, 
+.estimate-page-body *:before, 
+.estimate-page-body *:after {
+  box-sizing: inherit;
+}
+
+.estimate-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR HEADER
+   ========================================================================== */
+.estimate-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  background-color: transparent;
+  position: relative;
+  z-index: 10;
+}
+
+.est-logo {
+  font-size: 24px;
+  font-weight: 900;
+  color: #7A22FE;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.est-nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.est-nav-links a {
+  text-decoration: none;
+  color: #524C5A;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.est-nav-links a:hover {
+  color: #7A22FE;
+}
+
+.btn-est-nav-action {
+  background: linear-gradient(135deg, #7A22FE 0%, #FA4B17 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(122, 34, 254, 0.15);
+}
+
+/* ==========================================================================
+   HERO TYPOGRAPHY HEADER
+   ========================================================================== */
+.estimate-hero {
+  text-align: center;
+  padding: 60px 0 48px 0;
+}
+
+.estimate-hero h1 {
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #1A1A1A;
+  margin: 0 0 24px 0;
+}
+
+.estimate-hero h1 span.gradient-text {
+  background: linear-gradient(135deg, #7A22FE 0%, #FA4B17 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.estimate-hero p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #6B7280;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   BOUTIQUE FORM GLASS CARD CONTAINER
+   ========================================================================== */
+.estimate-form-card {
+  background: #FFFFFF;
+  border-radius: 40px;
+  padding: 64px;
+  box-shadow: 0 20px 50px rgba(45, 39, 54, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  margin-bottom: 80px;
+}
+
+.estimate-form-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+  row-gap: 40px;
+}
+
+.form-group-block {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.form-group-block.full-width {
+  grid-column: span 2;
+  margin-top: 12px;
+}
+
+/* Minimalist border-bottom text inputs */
+.form-group-block input[type="text"],
+.form-group-block input[type="email"] {
+  border: none;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 16px 0;
+  font-size: 15px;
+  color: #1A1A1A;
+  background: transparent;
+  outline: none;
+  font-weight: 500;
+  transition: border-color 0.3s ease;
+}
+
+.form-group-block input:focus {
+  border-color: #7A22FE;
+}
+
+/* Custom styled floating selection fields */
+.form-group-block select {
+  appearance: none;
+  border: none;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 16px 0;
+  font-size: 15px;
+  color: #1A1A1A;
+  background: transparent;
+  outline: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.form-group-block select:focus {
+  border-color: #7A22FE;
+}
+
+/* Styled inline structural labels */
+.form-group-block label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9CA3AF;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+/* Custom purple labels for dropdowns */
+.form-group-block.dropdown-active label {
+  color: #7A22FE;
+}
+
+/* Custom Dropdown Chevron Icon placement */
+.select-chevron-holder {
+  position: absolute;
+  right: 4px;
+  bottom: 20px;
+  font-size: 11px;
+  color: #6B7280;
+  pointer-events: none;
+}
+
+/* Footer row inside the form card */
+.form-action-footer-row {
+  grid-column: span 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.secure-processing-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.secure-processing-notice span.shield-icon {
+  color: #7A22FE;
+  font-size: 15px;
+}
+
+.btn-submit-estimate-form {
+  background: linear-gradient(135deg, #7A22FE 0%, #FA4B17 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 16px 40px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(122, 34, 254, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-submit-estimate-form:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(122, 34, 254, 0.25);
+}
+
+/* ==========================================================================
+   PROCESS ROADMAP CARDS (THREE-COLUMN ROW)
+   ========================================================================== */
+.estimate-perks-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 120px;
+}
+
+.perk-card-frame {
+  background: #FAF6F2;
+  border-radius: 24px;
+  padding: 36px 32px;
+}
+
+.perk-card-frame h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin: 0 0 12px 0;
+}
+
+.perk-card-frame p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6B7280;
+  margin: 0;
+}
+
+/* ==========================================================================
+   INTEGRATED COLLECTIVE BRAND FOOTER
+   ========================================================================== */
+.est-brand-footer {
+  background-color: #FFFFFF;
+  border-top: 1px solid #F1EEEC;
+  padding: 80px 24px 40px 24px;
+}
+
+.est-footer-inner-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+  gap: 48px;
+  padding-bottom: 60px;
+}
+
+.footer-identity-summary h3 {
+  font-size: 24px;
+  font-weight: 900;
+  color: #7A22FE;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.02em;
+}
+
+.footer-identity-summary p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6B7280;
+  max-width: 240px;
+  margin: 0;
+}
+
+.footer-directory-column h4 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin: 0 0 20px 0;
+}
+
+.footer-directory-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-directory-column li {
+  margin-bottom: 12px;
+}
+
+.footer-directory-column a {
+  text-decoration: none;
+  color: #6B7280;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.footer-directory-column a:hover {
+  color: #7A22FE;
+}
+
+.footer-collect-column h4 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin: 0 0 16px 0;
+}
+
+/* Rounded Pill Email Field Input Wrapper Box */
+.footer-pill-input-box {
+  background: #FAF8F6;
+  border: 1px solid #E5E7EB;
+  border-radius: 50px;
+  padding: 6px 6px 6px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.footer-pill-input-box input {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  outline: none;
+  color: #1A1A1A;
+  width: 75%;
+}
+
+.btn-pill-submit-arrow {
+  width: 36px;
+  height: 36px;
+  background-color: transparent;
+  color: #7A22FE;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.footer-social-badge-row {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-social-icon-btn {
+  color: #9CA3AF;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-social-icon-btn:hover {
+  color: #7A22FE;
+}
+
+.est-footer-bottom-bar {
+  max-width: 1100px;
+  margin: 0 auto;
+  border-top: 1px solid #F1EEEC;
+  padding-top: 32px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.est-footer-bottom-bar p {
+  font-size: 12px;
+  color: #A1A1AA;
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT RESPONSIVENESS MATRIX
+   ========================================================================== */
+@media (max-width: 900px) {
+  .estimate-form-matrix {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+  .form-group-block.full-width {
+    grid-column: span 1;
+  }
+  .form-action-footer-row {
+    grid-column: span 1;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .btn-submit-estimate-form {
+    width: 100%;
+    text-align: center;
+  }
+  .estimate-perks-row, .est-footer-inner-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .estimate-hero h1 {
+    font-size: 40px;
+  }
+  .estimate-form-card {
+    padding: 32px 24px;
+  }
+  .est-nav-links {
+    display: none;
+  }
+}
